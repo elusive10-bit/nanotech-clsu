@@ -1,0 +1,1544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183F32">
+  <meta name="description" content="Central Luzon State University Nanotechnology Research and Development Facility. Exploring nanotechnology for sustainable innovation.">
+  <title>Nanotechnology R&D Facility | CLSU</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       DESIGN SYSTEM
+       Golden ratio typography: 1.618
+    ========================================= */
+
+    :root {
+      --green: #183F32;
+      --green-dark: #102D24;
+      --sage: #6F9479;
+      --sage-light: #C6D8C7;
+      --mist: #E9EFE7;
+      --cream: #F7F8F3;
+      --white: #FFFFFF;
+      --charcoal: #303B35;
+      --muted: #718078;
+      --border: rgba(24, 63, 50, 0.14);
+
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', Arial, sans-serif;
+
+      /* Golden ratio type scale */
+      --type-base: 1rem;
+      --type-sm: 0.875rem;
+      --type-lg: 1.618rem;
+      --type-xl: 2.618rem;
+      --type-2xl: 4.236rem;
+
+      /* Fluid typography */
+      --text-body: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+      --text-lead: clamp(1.15rem, 1rem + 0.6vw, 1.618rem);
+      --text-h3: clamp(1.35rem, 1.1rem + 1vw, 1.618rem);
+      --text-h2: clamp(2rem, 1.5rem + 2.1vw, 2.618rem);
+      --text-h1: clamp(2.8rem, 2rem + 4vw, 4.236rem);
+      --text-display: clamp(3.2rem, 2.5rem + 5vw, 5.2rem);
+
+      --container: 1200px;
+      --section-space: clamp(5rem, 9vw, 8rem);
+      --radius: 10px;
+      --transition: 300ms ease;
+    }
+
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(90%, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: var(--section-space);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--sage);
+      font-size: var(--type-sm);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .section-heading {
+      max-width: 720px;
+      font-family: var(--font-heading);
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--green);
+    }
+
+    .section-description {
+      max-width: 600px;
+      margin-top: 22px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .button-primary {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .button-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-3px);
+    }
+
+    .button-outline {
+      border-color: rgba(255,255,255,0.6);
+      color: var(--white);
+    }
+
+    .button-outline:hover {
+      background: var(--white);
+      color: var(--green);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 5px;
+      transition: var(--transition);
+    }
+
+    .text-link:hover {
+      gap: 18px;
+    }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 248, 243, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--green);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--sage);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--green);
+    }
+
+    .brand-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 34px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--charcoal);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-cta {
+      padding: 11px 18px;
+      background: var(--green);
+      color: var(--white) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--green);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       HERO
+    ========================================= */
+
+    .hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(111,148,121,0.18), transparent 35%),
+        var(--mist);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -220px;
+      bottom: -280px;
+      border: 1px solid rgba(24,63,50,0.12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 50px rgba(24,63,50,0.025),
+        0 0 0 100px rgba(24,63,50,0.025);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: clamp(40px, 6vw, 85px);
+      padding-block: 85px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      color: var(--sage);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      color: var(--green);
+      font-family: var(--font-heading);
+      font-size: var(--text-display);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 em {
+      color: var(--sage);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 480px;
+      margin-top: 28px;
+      color: #65756B;
+      font-size: var(--text-lead);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 500px;
+    }
+
+    .hero-image-main {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 76%;
+      height: 420px;
+    }
+
+    .hero-image-secondary {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 48%;
+      height: 240px;
+      border: 9px solid var(--mist);
+      z-index: 2;
+    }
+
+    .hero-image-accent {
+      position: absolute;
+      right: 0;
+      bottom: 12px;
+      width: 45%;
+      height: 160px;
+      background: var(--green);
+      z-index: 1;
+    }
+
+    /* =========================================
+       IMAGE SYSTEM
+    ========================================= */
+
+    .image-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dce8dc, #a9c2ad);
+      border-radius: var(--radius);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.045);
+    }
+
+    .image-frame img.image-failed {
+      display: none;
+    }
+
+    /* =========================================
+       ABOUT
+    ========================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1fr;
+      gap: clamp(45px, 8vw, 110px);
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 490px;
+    }
+
+    .about-image {
+      position: absolute;
+      inset: 0 45px 45px 0;
+    }
+
+    .about-image-small {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48%;
+      height: 210px;
+      border: 8px solid var(--cream);
+    }
+
+    .about-content .section-heading {
+      max-width: 570px;
+    }
+
+    .about-content p {
+      margin-top: 24px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .about-content .text-link {
+      margin-top: 30px;
+    }
+
+    .about-note {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-top: 34px;
+      padding: 22px;
+      background: var(--mist);
+      border-left: 3px solid var(--sage);
+    }
+
+    .about-note strong {
+      display: block;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .about-note span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       RESEARCH
+    ========================================= */
+
+    .research-section {
+      background: var(--mist);
+    }
+
+    .research-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 55px;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+    }
+
+    .research-feature {
+      background: var(--cream);
+    }
+
+    .research-feature .image-frame {
+      height: 340px;
+      border-radius: 0;
+    }
+
+    .research-card-content {
+      padding: 30px;
+    }
+
+    .research-category {
+      color: var(--sage);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .research-card h3 {
+      margin-top: 12px;
+      color: var(--green);
+      font-family: var(--font-heading);
+      font-size: var(--text-h3);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .research-card p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .research-side {
+      display: grid;
+      gap: 28px;
+    }
+
+    .research-small {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr;
+      background: var(--cream);
+    }
+
+    .research-small .image-frame {
+      min-height: 220px;
+      border-radius: 0;
+    }
+
+    .research-small .research-card-content {
+      padding: 22px;
+      align-self: center;
+    }
+
+    .research-small h3 {
+      font-size: 1.25rem;
+    }
+
+    /* =========================================
+       FACILITIES
+    ========================================= */
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      margin-top: 55px;
+    }
+
+    .facility-feature {
+      position: relative;
+      min-height: 470px;
+    }
+
+    .facility-feature .image-frame {
+      position: absolute;
+      inset: 0;
+    }
+
+    .facility-caption {
+      position: absolute;
+      left: 25px;
+      right: 25px;
+      bottom: 25px;
+      padding: 22px 25px;
+      background: rgba(247,248,243,0.94);
+      backdrop-filter: blur(8px);
+    }
+
+    .facility-caption h3 {
+      color: var(--green);
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .facility-caption p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+
+    .facility-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .facility-item {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facility-number {
+      color: var(--sage);
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+    }
+
+    .facility-item h3 {
+      color: var(--green);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .facility-item p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================
+       COLLABORATION
+    ========================================= */
+
+    .collaboration {
+      position: relative;
+      overflow: hidden;
+      padding-block: 95px;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .collaboration::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -120px;
+      top: -210px;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 55px rgba(255,255,255,0.025),
+        0 0 0 110px rgba(255,255,255,0.025);
+    }
+
+    .collaboration-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .collaboration h2 {
+      max-width: 680px;
+      font-family: var(--font-heading);
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .collaboration p {
+      margin-top: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .collaboration .button {
+      flex-shrink: 0;
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    .collaboration .button:hover {
+      background: var(--sage-light);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    .footer {
+      padding-top: 75px;
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 45px;
+      padding-bottom: 60px;
+    }
+
+    .footer-brand .brand {
+      color: var(--white);
+    }
+
+    .footer-brand .brand-mark {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .footer-brand .brand-name span {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-description {
+      max-width: 300px;
+      margin-top: 22px;
+      color: rgba(255,255,255,0.62);
+      font-size: 0.88rem;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 20px;
+      font-size: 0.83rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column a,
+    .footer-column p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.87rem;
+      transition: color var(--transition);
+    }
+
+    .footer-column a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 24px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.55);
+      font-size: 0.78rem;
+    }
+
+    /* =========================================
+       ANIMATIONS
+    ========================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 100ms; }
+    .delay-2 { transition-delay: 200ms; }
+    .delay-3 { transition-delay: 300ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 950px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 0.9fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 5% 22px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 13px 0;
+        font-size: 0.9rem;
+      }
+
+      .nav-cta {
+        margin-top: 8px;
+        padding-inline: 15px !important;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-block: 75px 55px;
+        gap: 45px;
+      }
+
+      .hero h1 {
+        max-width: 580px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .hero-image-main {
+        width: 78%;
+        height: 330px;
+      }
+
+      .hero-image-secondary {
+        width: 48%;
+        height: 185px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .about-visual {
+        min-height: 390px;
+      }
+
+      .about-image {
+        inset: 0 35px 35px 0;
+      }
+
+      .about-image-small {
+        height: 160px;
+      }
+
+      .research-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .research-feature .image-frame {
+        height: 270px;
+      }
+
+      .research-small {
+        grid-template-columns: 0.9fr 1fr;
+      }
+
+      .research-small .image-frame {
+        min-height: 180px;
+      }
+
+      .facilities-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .facility-feature {
+        min-height: 390px;
+      }
+
+      .collaboration-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        gap: 40px 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 88%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .hero-image-main {
+        height: 270px;
+      }
+
+      .hero-image-secondary {
+        height: 145px;
+        border-width: 6px;
+      }
+
+      .research-small {
+        grid-template-columns: 1fr;
+      }
+
+      .research-small .image-frame {
+        min-height: 210px;
+      }
+
+      .research-small .research-card-content {
+        padding: 23px;
+      }
+
+      .facility-feature {
+        min-height: 330px;
+      }
+
+      .facility-caption {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        padding: 17px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================
+       NAVIGATION
+  ======================================== -->
+
+  <header class="header">
+    <div class="container navbar">
+
+      <a href="#home" class="brand" aria-label="CLSU Nanotechnology R&D Facility home">
+        <div class="brand-mark">N</div>
+        <div class="brand-name">
+          NANOTECHNOLOGY R&D
+          <span>CLSU RESEARCH FACILITY</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+
+  <!-- =======================================
+       HERO
+  ======================================== -->
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+          <p class="hero-eyebrow">Central Luzon State University</p>
+
+          <h1>
+            Exploring the unseen.
+            <em>Advancing the possible.</em>
+          </h1>
+
+          <p class="hero-description">
+            Exploring nanotechnology through research, innovation,
+            and scientific discovery for a more sustainable future.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#research" class="button button-primary">
+              Explore research <span>→</span>
+            </a>
+
+            <a href="#about" class="button button-outline">
+              Discover our facility
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-2">
+
+          <div class="image-frame hero-image-main">
+            <img
+              src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1200&q=85"
+              alt="Scientific research laboratory"
+              onerror="this.classList.add('image-failed')"
+            >
+          </div>
+
+          <div class="image-frame hero-image-secondary">
+            <img
+              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=85"
+              alt="Close-up of green botanical leaves"
+              onerror="this.classList.add('image-failed')"
+            >
+          </div>
+
+          <div class="hero-image-accent"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================
+         ABOUT
+    ======================================== -->
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-visual reveal">
+
+          <div class="image-frame about-image">
+            <img
+              src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1100&q=85"
+              alt="Microscope in a scientific laboratory"
+              onerror="this.classList.add('image-failed')"
+            >
+          </div>
+
+          <div class="image-frame about-image-small">
+            <img
+              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700&q=85"
+              alt="Botanical research inspiration"
+              onerror="this.classList.add('image-failed')"
+            >
+          </div>
+
+        </div>
+
+        <div class="about-content reveal delay-1">
+
+          <span class="section-label">About the Facility</span>
+
+          <h2 class="section-heading">
+            Science at a smaller scale. Impact at a greater scale.
+          </h2>
+
+          <p>
+            The Nanotechnology Research and Development Facility of
+            Central Luzon State University supports scientific inquiry
+            and innovation through the exploration and application
+            of nanotechnology.
+          </p>
+
+          <p>
+            With a focus on research and development, the facility
+            contributes to exploring emerging technologies and their
+            potential applications in agriculture, fisheries,
+            and other areas of sustainable development.
+          </p>
+
+          <div class="about-note">
+            <div>
+              <strong>Research. Innovation. Collaboration.</strong>
+              <span>
+                Advancing scientific knowledge through interdisciplinary
+                research and technological development.
+              </span>
+            </div>
+          </div>
+
+          <a href="#research" class="text-link">
+            Explore our research <span>→</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================
+         RESEARCH
+    ======================================== -->
+
+    <section class="section research-section" id="research">
+      <div class="container">
+
+        <div class="research-header reveal">
+
+          <div>
+            <span class="section-label">Research & Development</span>
+            <h2 class="section-heading">
+              Research that moves discovery forward.
+            </h2>
+            <p class="section-description">
+              Exploring scientific possibilities and developing
+              innovative approaches to real-world challenges.
+            </p>
+          </div>
+
+          <a href="#contact" class="text-link">
+            Research with us <span>→</span>
+          </a>
+
+        </div>
+
+        <div class="research-grid">
+
+          <!-- Featured research -->
+          <article class="research-card research-feature reveal">
+
+            <div class="image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1200&q=85"
+                alt="Laboratory research and scientific equipment"
+                onerror="this.classList.add('image-failed')"
+              >
+            </div>
+
+            <div class="research-card-content">
+              <span class="research-category">Research Focus</span>
+
+              <h3>
+                Nanotechnology for agriculture and sustainable development
+              </h3>
+
+              <p>
+                Investigating how nanoscale materials and technologies
+                may contribute to agricultural innovation, improved
+                production, and sustainable applications.
+              </p>
+            </div>
+
+          </article>
+
+          <div class="research-side">
+
+            <article class="research-card research-small reveal delay-1">
+
+              <div class="image-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=900&q=85"
+                  alt="Microscope for scientific investigation"
+                  onerror="this.classList.add('image-failed')"
+                >
+              </div>
+
+              <div class="research-card-content">
+                <span class="research-category">Scientific Methods</span>
+
+                <h3>
+                  Materials characterization
+                </h3>
+
+                <p>
+                  Understanding material properties through
+                  scientific analysis and characterization.
+                </p>
+              </div>
+
+            </article>
+
+            <article class="research-card research-small reveal delay-2">
+
+              <div class="image-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=85"
+                  alt="Green plant representing sustainable research"
+                  onerror="this.classList.add('image-failed')"
+                >
+              </div>
+
+              <div class="research-card-content">
+                <span class="research-category">Applied Research</span>
+
+                <h3>
+                  Sustainable innovation
+                </h3>
+
+                <p>
+                  Exploring research applications that support
+                  environmental and technological progress.
+                </p>
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================
+         FACILITIES
+    ======================================== -->
+
+    <section class="section" id="facilities">
+      <div class="container">
+
+        <div class="reveal">
+          <span class="section-label">Facilities & Equipment</span>
+
+          <h2 class="section-heading">
+            Where research becomes discovery.
+          </h2>
+
+          <p class="section-description">
+            Scientific facilities and research infrastructure
+            support the exploration, analysis, and development
+            of nanotechnology-based applications.
+          </p>
+        </div>
+
+        <div class="facilities-grid">
+
+          <div class="facility-feature reveal">
+            <div class="image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1200&q=85"
+                alt="Scientific microscope and laboratory equipment"
+                onerror="this.classList.add('image-failed')"
+              >
+            </div>
+
+            <div class="facility-caption">
+              <h3>Research Infrastructure</h3>
+              <p>
+                An environment for scientific investigation
+                and technological development.
+              </p>
+            </div>
+          </div>
+
+          <div class="facility-side">
+
+            <article class="facility-item reveal delay-1">
+              <div class="facility-number">01</div>
+              <div>
+                <h3>Materials Characterization</h3>
+                <p>
+                  Scientific analysis and characterization
+                  of materials at the nanoscale.
+                </p>
+              </div>
+            </article>
+
+            <article class="facility-item reveal delay-2">
+              <div class="facility-number">02</div>
+              <div>
+                <h3>Nanomaterials Research</h3>
+                <p>
+                  Research involving the preparation,
+                  investigation, and application of nanomaterials.
+                </p>
+              </div>
+            </article>
+
+            <article class="facility-item reveal delay-3">
+              <div class="facility-number">03</div>
+              <div>
+                <h3>Research Collaboration</h3>
+                <p>
+                  Supporting interdisciplinary research,
+                  knowledge exchange, and scientific partnerships.
+                </p>
+              </div>
+            </article>
+
+            <a href="#contact" class="text-link">
+              Inquire about our facilities <span>→</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================
+         COLLABORATION
+    ======================================== -->
+
+    <section class="collaboration" id="contact">
+      <div class="container collaboration-inner">
+
+        <div class="reveal">
+          <span class="section-label" style="color:#B9D7C0">
+            Collaboration & Partnerships
+          </span>
+
+          <h2>
+            Let's advance research together.
+          </h2>
+
+          <p>
+            Connect with the facility to explore research,
+            collaboration, and innovation opportunities.
+          </p>
+        </div>
+
+        <a href="https://clsu.edu.ph/" target="_blank"
+           rel="noopener noreferrer" class="button reveal delay-1">
+          Visit CLSU <span>→</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =======================================
+       FOOTER
+  ======================================== -->
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <div class="brand-mark">N</div>
+            <div class="brand-name">
+              NANOTECHNOLOGY R&D
+              <span>CLSU RESEARCH FACILITY</span>
+            </div>
+          </a>
+
+          <p class="footer-description">
+            Exploring nanotechnology through scientific
+            research, innovation, and collaboration.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About the Facility</a></li>
+            <li><a href="#research">Research & Development</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Research</h4>
+          <ul>
+            <li><a href="#research">Research Areas</a></li>
+            <li><a href="#facilities">Equipment</a></li>
+            <li><a href="#contact">Collaborations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Institution</h4>
+          <ul>
+            <li>
+              <a href="https://clsu.edu.ph/"
+                 target="_blank" rel="noopener noreferrer">
+                Central Luzon State University
+              </a>
+            </li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © <span id="year"></span> CLSU Nanotechnology R&D Facility
+        </span>
+
+        <span>
+          Central Luzon State University
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- =======================================
+       JAVASCRIPT
+  ======================================== -->
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close mobile menu after selecting a section
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Reveal elements on scroll
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // Dynamic copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
